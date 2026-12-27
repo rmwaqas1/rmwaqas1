@@ -21,3 +21,15 @@ A single static page: `index.html`. No build step, no external requests (system 
 ```bash
 python3 -m http.server 8080 --directory asklawyer-site
 ```
+
+## Deploying to asklawyer.ca
+`.github/workflows/deploy-asklawyer.yml` publishes this folder with GitHub Pages on every change to `main`.
+
+One-time setup:
+1. GitHub: repo **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
+2. Same page: **Custom domain** `asklawyer.ca`, then tick **Enforce HTTPS** once it is offered.
+3. At the domain registrar, set these DNS records:
+   - `A` records for `asklawyer.ca`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www`: `rmwaqas1.github.io`
+4. GitHub: **Actions -> Deploy asklawyer.ca -> Run workflow** (or push any change to this folder).
+
